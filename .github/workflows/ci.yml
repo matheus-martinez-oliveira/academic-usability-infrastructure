@@ -1,0 +1,30 @@
+name: Documentation checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Markdown links, case study sections and diagram
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path.cwd()
+          readme = Path('README.md').read_text()
+          for section in ('usability', 'infrastructure'):
+              path = Path(f'docs/{section}.md')
+              assert f'({path})' in readme
+              assert path.read_text().startswith('# ')
+          for page in root.rglob('*.md'):
+              for link in re.findall(r'\]\(([^)]+)\)', page.read_text()):
+                  if not link.startswith('https://'):
+                      target = (page.parent / link).resolve()
+                      assert root in target.parents and target.is_file(), link
+          diagram = Path('docs/infrastructure.md').read_text()
+          assert '```mermaid' in diagram and 'flowchart' in diagram and diagram.count('```') == 2
+          assert 'checkout' in Path('docs/usability.md').read_text().lower()
+          print('Local links, headings, checkout coverage and Mermaid block verified.')
+          PY

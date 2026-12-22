@@ -1,8 +1,8 @@
 # E-commerce usability review and IT infrastructure proposal
 
-[![Documentation checks](https://github.com/matheus-martinez-oliveira/academic-usability-infrastructure/actions/workflows/ci.yml/badge.svg)](https://github.com/matheus-martinez-oliveira/academic-usability-infrastructure/actions/workflows/ci.yml)
+[![Documentation checks](https://github.com/matheusmartinezai/academic-usability-infrastructure/actions/workflows/ci.yml/badge.svg)](https://github.com/matheusmartinezai/academic-usability-infrastructure/actions/workflows/ci.yml)
 
-**Matheus Martinez de Oliveira · May 2024 · Systems Analysis and Development**
+**Matheus Martinez · May 2024 · Systems Analysis and Development**
 
 This case study brings together two assignments from Projeto Integrado Síntese (semester 1). It is an AI-assisted adaptation of my academic report. The original screenshots and student identifiers are omitted.
 
